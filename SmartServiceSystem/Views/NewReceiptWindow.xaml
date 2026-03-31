@@ -1,0 +1,145 @@
+<Window x:Class="SmartServiceSystem.Views.NewReceiptWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="سند استلام جديد" 
+        Height="750" Width="900"
+        WindowStartupLocation="CenterOwner"
+        FlowDirection="RightToLeft"
+        ResizeMode="CanResize">
+    
+    <Grid Background="#FAFAFA">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- العنوان -->
+        <Border Grid.Row="0" Background="#1976D2" Padding="20,15" CornerRadius="0,0,10,10">
+            <TextBlock Text="➕ إنشاء سند استلام جديد" FontSize="24" FontWeight="Bold" 
+                      Foreground="White" HorizontalAlignment="Center"/>
+        </Border>
+
+        <!-- المحتوى -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="20">
+            <StackPanel>
+                
+                <!-- نوع النشاط -->
+                <GroupBox Header="نوع النشاط" Margin="0,0,0,15" Padding="10">
+                    <ComboBox x:Name="cmbBusinessType" Height="40" FontSize="16"
+                              SelectionChanged="cmbBusinessType_SelectionChanged"/>
+                </GroupBox>
+
+                <!-- بيانات العميل -->
+                <GroupBox Header="بيانات العميل" Margin="0,0,0,15" Padding="10">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,10,10">
+                            <TextBlock Text="اختر عميل" Margin="0,0,0,5" FontWeight="Bold"/>
+                            <ComboBox x:Name="cmbCustomer" Height="40" FontSize="16"
+                                      SelectionChanged="cmbCustomer_SelectionChanged"/>
+                        </StackPanel>
+
+                        <Button Grid.Row="0" Grid.Column="1" Content="➕ عميل جديد" 
+                                Width="130" Height="40" Background="#4CAF50" Foreground="White"
+                                BorderThickness="0" Cursor="Hand" Click="btnAddCustomer_Click"/>
+
+                        <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,10,10">
+                            <TextBlock Text="رقم الهاتف" Margin="0,0,0,5"/>
+                            <TextBox x:Name="txtPhone" Height="40" FontSize="16" IsReadOnly="True"
+                                     Background="#F5F5F5"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="2" Grid.Column="0" Margin="0,0,10,0">
+                            <TextBlock Text="العنوان" Margin="0,0,0,5"/>
+                            <TextBox x:Name="txtAddress" Height="40" FontSize="16" IsReadOnly="True"
+                                     Background="#F5F5F5"/>
+                        </StackPanel>
+                    </Grid>
+                </GroupBox>
+
+                <!-- تفاصيل الخدمة -->
+                <GroupBox Header="تفاصيل الخدمة" Margin="0,0,0,15" Padding="10">
+                    <StackPanel>
+                        <StackPanel Margin="0,0,0,15">
+                            <TextBlock x:Name="lblServiceType" Text="نوع الخدمة:" Margin="0,0,0,5" 
+                                      FontWeight="Bold"/>
+                            <TextBox x:Name="txtServiceType" Height="40" FontSize="16"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,0,15">
+                            <TextBlock x:Name="lblDescription" Text="الوصف:" Margin="0,0,0,5" 
+                                      FontWeight="Bold"/>
+                            <TextBox x:Name="txtDescription" Height="80" FontSize="16" 
+                                     TextWrapping="Wrap" AcceptsReturn="True"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,0,15">
+                            <TextBlock Text="السعر التقديري:" Margin="0,0,0,5" FontWeight="Bold"/>
+                            <TextBox x:Name="txtEstimatedPrice" Height="40" FontSize="16"
+                                     PreviewTextInput="NumberValidation"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,0,15">
+                            <TextBlock Text="تاريخ التسليم المتوقع:" Margin="0,0,0,5" FontWeight="Bold"/>
+                            <DatePicker x:Name="dpExpectedDate" Height="40" FontSize="16"/>
+                        </StackPanel>
+
+                        <StackPanel>
+                            <TextBlock Text="ملاحظات إضافية:" Margin="0,0,0,5" FontWeight="Bold"/>
+                            <TextBox x:Name="txtNotes" Height="60" FontSize="16" 
+                                     TextWrapping="Wrap" AcceptsReturn="True"/>
+                        </StackPanel>
+                    </StackPanel>
+                </GroupBox>
+
+                <!-- QR Code -->
+                <GroupBox Header="رمز QR" Margin="0,0,0,15" Padding="10">
+                    <Border x:Name="imgQRCode" Background="White" Height="150" Width="150"
+                            HorizontalAlignment="Center" CornerRadius="5"
+                            BorderBrush="#DDD" BorderThickness="1">
+                        <TextBlock Text="سيتم توليد QR Code\nبعد الحفظ" 
+                                  HorizontalAlignment="Center" VerticalAlignment="Center"
+                                  TextAlignment="Center" Foreground="#999"/>
+                    </Border>
+                </GroupBox>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- الأزرار السفلية -->
+        <Border Grid.Row="2" Background="White" Padding="20" 
+                BorderBrush="#EEE" BorderThickness="0,1,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Button x:Name="btnPrint" Content="🖨️ طباعة وحفظ" 
+                        Width="150" Height="45" FontSize="16"
+                        Background="#4CAF50" Foreground="White" BorderThickness="0"
+                        Cursor="Hand" Click="btnPrint_Click"/>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button x:Name="btnCancel" Content="إلغاء" 
+                            Width="120" Height="45" FontSize="16"
+                            Background="#F44336" Foreground="White" BorderThickness="0"
+                            Margin="0,0,10,0" Cursor="Hand" Click="btnCancel_Click"/>
+                    <Button x:Name="btnSave" Content="💾 حفظ" 
+                            Width="120" Height="45" FontSize="16"
+                            Background="#1976D2" Foreground="White" BorderThickness="0"
+                            Cursor="Hand" Click="btnSave_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

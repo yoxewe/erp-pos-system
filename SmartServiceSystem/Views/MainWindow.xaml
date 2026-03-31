@@ -1,0 +1,139 @@
+<Window x:Class="SmartServiceSystem.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="نظام الإدارة الذكي - اللوحة الرئيسية" 
+        Height="700" Width="1200"
+        WindowStartupLocation="CenterScreen"
+        FlowDirection="RightToLeft"
+        WindowState="Maximized">
+    
+    <Grid Background="#F5F5F5">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="80"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- الشريط العلوي -->
+        <Border Grid.Row="0" Background="#1976D2" Padding="20,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="🏢" FontSize="36" Margin="0,0,15,0"/>
+                    <StackPanel>
+                        <TextBlock Text="نظام الإدارة الذكي" FontSize="24" FontWeight="Bold" 
+                                  Foreground="White"/>
+                        <TextBlock x:Name="lblUserName" Text="مدير النظام" FontSize="14" 
+                                  Foreground="#E3F2FD"/>
+                    </StackPanel>
+                </StackPanel>
+                
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="btnSettings" Content="⚙️ الإعدادات" Width="120" Height="40"
+                            Background="#1565C0" Foreground="White" BorderThickness="0"
+                            Margin="0,0,10,0" Cursor="Hand" Click="btnSettings_Click"/>
+                    <Button x:Name="btnExit" Content="🚪 خروج" Width="100" Height="40"
+                            Background="#D32F2F" Foreground="White" BorderThickness="0"
+                            Cursor="Hand" Click="btnExit_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- المحتوى الرئيسي -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="30">
+                
+                <!-- شريط الإجراءات السريعة -->
+                <Border Background="White" CornerRadius="10" Padding="20" Margin="0,0,0,20"
+                        Effect="{StaticResource MaterialDesignShadowDepth2}">
+                    <StackPanel>
+                        <TextBlock Text="الإجراءات السريعة" FontSize="20" FontWeight="Bold" 
+                                  Margin="0,0,0,15"/>
+                        <WrapPanel>
+                            <Button x:Name="btnNewReceipt" Content="➕ سند استلام جديد" 
+                                    Width="180" Height="50" FontSize="16"
+                                    Background="#4CAF50" Foreground="White" BorderThickness="0"
+                                    Margin="0,0,15,15" Cursor="Hand" Click="btnNewReceipt_Click"/>
+                            <Button x:Name="btnSearch" Content="🔍 بحث" 
+                                    Width="150" Height="50" FontSize="16"
+                                    Background="#2196F3" Foreground="White" BorderThickness="0"
+                                    Margin="0,0,15,15" Cursor="Hand" Click="btnSearch_Click"/>
+                            <Button x:Name="btnCustomers" Content="👥 العملاء" 
+                                    Width="150" Height="50" FontSize="16"
+                                    Background="#FF9800" Foreground="White" BorderThickness="0"
+                                    Margin="0,0,15,15" Cursor="Hand" Click="btnCustomers_Click"/>
+                            <Button x:Name="btnReports" Content="📊 التقارير" 
+                                    Width="150" Height="50" FontSize="16"
+                                    Background="#9C27B0" Foreground="White" BorderThickness="0"
+                                    Margin="0,0,15,15" Cursor="Hand" Click="btnReports_Click"/>
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- بطاقات الإحصائيات -->
+                <TextBlock Text="إحصائيات اليوم" FontSize="20" FontWeight="Bold" 
+                          Margin="0,0,0,15"/>
+                <UniformGrid Columns="4" Margin="0,0,0,20">
+                    
+                    <!-- بطاقة طلبات اليوم -->
+                    <Border Background="#2196F3" CornerRadius="10" Padding="20" Margin="0,0,10,0">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock Text="📋" FontSize="40" HorizontalAlignment="Center"/>
+                            <TextBlock Text="طلبات اليوم" FontSize="16" Foreground="White" 
+                                      Margin="0,10,0,5"/>
+                            <TextBlock x:Name="CardTodayCount" Text="0" FontSize="36" 
+                                      FontWeight="Bold" Foreground="White"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- بطاقة قيد التنفيذ -->
+                    <Border Background="#FF9800" CornerRadius="10" Padding="20" Margin="10,0">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock Text="⏳" FontSize="40" HorizontalAlignment="Center"/>
+                            <TextBlock Text="قيد التنفيذ" FontSize="16" Foreground="White" 
+                                      Margin="0,10,0,5"/>
+                            <TextBlock x:Name="CardPendingCount" Text="0" FontSize="36" 
+                                      FontWeight="Bold" Foreground="White"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- بطاقة جاهز -->
+                    <Border Background="#4CAF50" CornerRadius="10" Padding="20" Margin="10,0">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock Text="✅" FontSize="40" HorizontalAlignment="Center"/>
+                            <TextBlock Text="جاهز للتسليم" FontSize="16" Foreground="White" 
+                                      Margin="0,10,0,5"/>
+                            <TextBlock x:Name="CardReadyCount" Text="0" FontSize="36" 
+                                      FontWeight="Bold" Foreground="White"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- بطاقة تم التسليم -->
+                    <Border Background="#9C27B0" CornerRadius="10" Padding="20" Margin="10,0,0,0">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock Text="🎉" FontSize="40" HorizontalAlignment="Center"/>
+                            <TextBlock Text="تم التسليم" FontSize="16" Foreground="White" 
+                                      Margin="0,10,0,5"/>
+                            <TextBlock x:Name="CardDeliveredCount" Text="0" FontSize="36" 
+                                      FontWeight="Bold" Foreground="White"/>
+                        </StackPanel>
+                    </Border>
+                </UniformGrid>
+
+                <!-- قائمة آخر العمليات -->
+                <Border Background="White" CornerRadius="10" Padding="20"
+                        Effect="{StaticResource MaterialDesignShadowDepth2}">
+                    <StackPanel>
+                        <TextBlock Text="آخر العمليات" FontSize="20" FontWeight="Bold" 
+                                  Margin="0,0,0,15"/>
+                        <TextBlock Text="يمكنك عرض جميع العمليات من خلال زر البحث" 
+                                  Foreground="#666" FontStyle="Italic"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>
