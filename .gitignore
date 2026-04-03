@@ -1,4 +1,27 @@
 ```
-# Package files
-*.deb
+# Python compiled files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environment
+venv/
+.venv/
+
+# Dependencies
+pip/
+setuptools/
+wheel/
+
+# Database
+*.db
+
+# Logs
+*.log
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
 ```
